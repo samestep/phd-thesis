@@ -251,7 +251,7 @@ Even though this program is statically typed and does not explicitly define a ge
 
 == Implementation
 
-The full syntax and static and dynamic semantics are formalized in Rocq, with a reference implementation verified sound against those semantics and a self-hosting compiler that is tested to agree with the reference implementation.#moss-footnote()
+The full syntax and static and dynamic semantics are formalized in Rocq, with a type safety theorem connecting the two, a reference implementation verified sound against those semantics, and a self-hosting compiler that is tested to agree with the reference implementation.#moss-footnote()
 
 = Proposed work <proposed>
 
