@@ -1,6 +1,5 @@
 #import "lib.typ": (
-  bnf, choice, citet, diff, many, moss-footnote, opt, seq, snippet, style,
-  title-page,
+  bnf, choice, citet, diff, moss-footnote, opt, seq, snippet, style, title-page,
 )
 
 #show: style
@@ -76,11 +75,13 @@ Even though this program is statically typed and does not explicitly define a ge
   placement: top,
   kind: image,
   text(10pt, bnf(
-    ([File], $F$, ([#many[$m$] #many[$d$]],)),
+    ([File], $F$, ([#seq[$m$] #seq[$d$]],)),
     (
       [Import],
       $m$,
-      ([`import` _quoted_ #opt[`as` $x$] #opt[`use *` $|$ `use` #seq[$u$]]],),
+      (
+        [`import` _quoted_ #opt(grouped: true)[`as` $x$] #opt(grouped: true)[`use *` $|$ `use` #seq[$u$]]],
+      ),
     ),
     ([Use], $u$, ($x$, [$x$ `as` $x$], [`.`$x$], [`.`$x$ `as .`$x$])),
     ([Path], $p$, ($x$, [$p$`::`$x$])),
@@ -113,20 +114,20 @@ Even though this program is statically typed and does not explicitly define a ge
     (
       [Declaration],
       $d$,
-      ([`assume` #seq[$a$]` {`#many[$d$]`}`], [`context` $x$` = `#seq[$c$]]),
+      ([`assume` #seq[$a$]` {`#seq[$d$]`}`], [`context` $x$` = `#seq[$c$]]),
       (
         [`type` $x$],
         [`type` $x$` = `$tau$],
-        [`val` $x$`: `$tau$ #opt[`= `$e$]],
+        [`val` $x$`: `$tau$ #opt(grouped: true)[`= `$e$]],
       ),
       ([`tag` $x$], [`tag` $x$#opt[`[`#seq[$x$]`]`]`(`$tau$`)`]),
       ([`fn` $f$`(`#seq[$x$`: `$tau$]`): `$tau$ #opt[$b$]],),
       ([`functor` $x$#opt[`[`#seq[$x$]`]`]`: `#seq[$s$]` -> `#seq[$s$]],),
-      ([`functor` $x$`: `#seq[$s$]` -> `#seq[$s$]` {`#many[$w$]`}`],),
+      ([`functor` $x$`: `#seq[$s$]` -> `#seq[$s$]` {`#seq[$w$]`}`],),
     ),
     ([Function name], $f$, ($x$, [$x$`.`$x$], [`.`$x$])),
-    ([Binding form], $j$, ([$x$#opt[`: `$tau$]],)),
-    ([Block], $b$, ([`{`#many[$i$] #opt[$e$]`}`],)),
+    ([Binding form], $j$, ([$x$#opt(grouped: true)[`: `$tau$]],)),
+    ([Block], $b$, ([`{`#seq[$i$] #opt[$e$]`}`],)),
     (
       [Statement],
       $i$,
@@ -152,7 +153,7 @@ Even though this program is statically typed and does not explicitly define a ge
       (`_`, $p$, [$p$`(`$x$`)`], [$p$`{`#seq[$x$` = `#choice($x$, `_`)]`}`]),
     ),
   )),
-  caption: [Core Moss abstract syntax (full syntax can be found in @syntax-full). $x$ ranges over names, including the fresh names introduced by desugaring, and _quoted_ is a quoted path. $(X)^?$ marks an optional part, $X^*$ denotes repetition, and $overline(X)$ is a sequence. $r ⟨e⟩$ constructs a tag with payload $e$.],
+  caption: [Core Moss abstract syntax (full syntax can be found in @syntax-full). $x$ ranges over names, including the fresh names introduced by desugaring, and _quoted_ is a quoted path. $X^?$ marks an optional part, and $overline(X)$ is a possibly empty sequence. $r ⟨e⟩$ constructs a tag with payload $e$.],
 ) <syntax>
 
 @syntax gives the abstract syntax.
@@ -267,11 +268,13 @@ The full syntax and static and dynamic semantics are formalized in Rocq, with a 
 #figure(
   kind: image,
   text(10pt, bnf(
-    ([File], $F$, ([#many[$m$] #many[$d$]],)),
+    ([File], $F$, ([#seq[$m$] #seq[$d$]],)),
     (
       [Import],
       $m$,
-      ([`import` _quoted_ #opt[`as` $x$] #opt[`use *` $|$ `use` #seq[$u$]]],),
+      (
+        [`import` _quoted_ #opt(grouped: true)[`as` $x$] #opt(grouped: true)[`use *` $|$ `use` #seq[$u$]]],
+      ),
     ),
     ([Use], $u$, ($x$, [$x$ `as` $x$], [`.`$x$], [`.`$x$ `as .`$x$])),
     ([Path], $p$, ($x$, [$p$`::`$x$])),
@@ -305,33 +308,33 @@ The full syntax and static and dynamic semantics are formalized in Rocq, with a 
     (
       [Declaration],
       $d$,
-      ([`assume` #seq[$a$]` {`#many[$d$]`}`], [`context` $x$` = `#seq[$c$]]),
+      ([`assume` #seq[$a$]` {`#seq[$d$]`}`], [`context` $x$` = `#seq[$c$]]),
       (
         [`type` $x$],
         [`type` $x$` = `$tau$],
-        [`val` $x$`: `$tau$ #opt[`= `$e$]],
+        [`val` $x$`: `$tau$ #opt(grouped: true)[`= `$e$]],
       ),
       ([`tag` $x$], [`tag` $x$#opt[`[`#seq[$x$]`]`]`(`#seq[$tau$]`)`]),
       ([`tag` $x$#opt[`[`#seq[$x$]`]`]`{`#seq[$x$`: `$tau$]`}`],),
-      ([`fn` $f$`(`#seq[$j$]`)`#opt[`: `$tau$] #opt[$b$]],),
+      ([`fn` $f$`(`#seq[$j$]`)`#opt(grouped: true)[`: `$tau$] #opt[$b$]],),
       ([`functor` $x$#opt[`[`#seq[$x$]`]`]`: `#seq[$s$]` -> `#seq[$s$]],),
-      ([`functor` $x$`: `#seq[$s$]` -> `#seq[$s$]` {`#many[$w$]`}`],),
+      ([`functor` $x$`: `#seq[$s$]` -> `#seq[$s$]` {`#seq[$w$]`}`],),
     ),
     ([Function name], $f$, ($x$, [$x$`.`$x$], [`.`$x$])),
     (
       [Binding form],
       $j$,
       (
-        [$x$#opt[`: `$tau$]],
-        [`(`#seq[$j$]`)`#opt[`: `$tau$]],
-        [`{`#seq[$x$` = `$j$]`}`#opt[`: `$tau$]],
+        [$x$#opt(grouped: true)[`: `$tau$]],
+        [`(`#seq[$j$]`)`#opt(grouped: true)[`: `$tau$]],
+        [`{`#seq[$x$` = `$j$]`}`#opt(grouped: true)[`: `$tau$]],
       ),
       (
-        [$p$`(`#seq[$j$]`)`#opt[`: `$tau$]],
-        [$p$`{`#seq[$x$` = `$j$]`}`#opt[`: `$tau$]],
+        [$p$`(`#seq[$j$]`)`#opt(grouped: true)[`: `$tau$]],
+        [$p$`{`#seq[$x$` = `$j$]`}`#opt(grouped: true)[`: `$tau$]],
       ),
     ),
-    ([Block], $b$, ([`{`#many[$i$] #opt[$e$]`}`],)),
+    ([Block], $b$, ([`{`#seq[$i$] #opt[$e$]`}`],)),
     (
       [Statement],
       $i$,
@@ -348,7 +351,9 @@ The full syntax and static and dynamic semantics are formalized in Rocq, with a 
       [Bind item],
       $beta$,
       ($p$, [$p$` = `$r$], [$p$` = `$e$], [$p$` = `$p'$], [$q$` = `$h$]),
-      ([#choice($p$, $q$)` = (`#seq[$j$]`)`#opt[`: `$tau$]` => `$e$],),
+      (
+        [#choice($p$, $q$)` = (`#seq[$j$]`)`#opt(grouped: true)[`: `$tau$]` => `$e$],
+      ),
     ),
     (
       [Expression],
@@ -361,7 +366,7 @@ The full syntax and static and dynamic semantics are formalized in Rocq, with a 
       ),
       ([$p$#opt[`[`#seq[$beta$]`]`]`(`#seq[$e$]`)`],),
       (
-        [`if` $e$ $b$ #opt[`else` $e$]],
+        [`if` $e$ $b$ #opt(grouped: true)[`else` $e$]],
         [`match` $e$` {`#seq[$pi$` => `$e$]`}`],
       ),
       ([`return` #opt[$e$]], `break`, [$o_1 e$], [$e o_2 e$]),
@@ -396,5 +401,5 @@ The full syntax and static and dynamic semantics are formalized in Rocq, with a 
     ),
     ([Payload pattern], $y$, ($x$, `_`)),
   )),
-  caption: [Full syntax, expanded from @syntax. $x$ ranges over names, $(X)^?$ marks an optional part, and $X^*$ denotes repetition. $overline(X)$ is a possibly empty sequence. Parenthesized sequences of types and expressions denote nonempty tuples.],
+  caption: [Full syntax, expanded from @syntax. $x$ ranges over names, $X^?$ marks an optional part, and $overline(X)$ is a possibly empty sequence. Parenthesized sequences of types and expressions denote nonempty tuples.],
 ) <syntax-full>

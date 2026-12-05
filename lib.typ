@@ -511,18 +511,18 @@
   )
 }
 
-// An optional part of an alternative in `bnf`, in grey parentheses that
-// are the grammar's own rather than the language's.
-#let opt(body) = {
-  let paren(c) = text(fill: luma(50%), c)
-  $paren(\() #body paren(\))^?$
+// Mark an optional part. Group parts that need parentheses to show the scope.
+#let opt(body, grouped: false) = {
+  if grouped {
+    let paren(c) = text(fill: luma(50%), c)
+    $paren(\() #body paren(\))^?$
+  } else {
+    $#body^?$
+  }
 }
 
 // A sequence of what's under the line, in `bnf`, which may be empty.
 #let seq(body) = $overline(#body)$
-
-// Zero or more repetitions of a part of a grammar rule.
-#let many(body) = $(#body)^*$
 
 // Alternatives grouped within a grammar rule.
 #let choice(..options) = {
