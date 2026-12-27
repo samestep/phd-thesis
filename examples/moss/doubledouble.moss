@@ -9,10 +9,10 @@
 # long division by three quotients). Dekker's split assumes the base is
 # binary64 (2^27 + 1), and nothing here handles overflow.
 
-import "access.moss" use Elem, .get, .set, .length;
-import "array.moss" use Item, Array, ArrayHandle, Arrays, .arrayed;
-import "float.moss" use Floats;
-import "size.moss" use Size;
+use std::access::{Elem, .get, .set, .length};
+use std::array::{Item, Array, ArrayHandle, Arrays, .arrayed};
+use std::float::Floats;
+use std::size::Size;
 
 type Base;
 

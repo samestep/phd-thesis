@@ -1,6 +1,8 @@
-import "wasistd.moss" use Branch, Chr, Containers, WasiNumerics, WasiContainers,
-  heap_mark, heap_reset;
-import "wasm.moss" use Wasm, Memory, I32;
+use std::wasistd::{
+  Branch, Chr, Containers, WasiNumerics, WasiContainers,
+  heap_mark, heap_reset,
+};
+use std::wasm::{Wasm, Memory, I32};
 
 # An arena in a second linear memory: what the other languages' arena
 # examples get from their standard libraries or crates.

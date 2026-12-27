@@ -1,9 +1,10 @@
-import "access.moss" use Elem, Index, .set;
-import "array.moss" use Item, Array, .arrayed;
-import "wasi.moss" use WasiStd;
-import "wasistd.moss" use Branch, WasiFloats32, Double, Single, dbl, sgl;
-import "wasm.moss" as w use Wasm;
-import "wasip1.moss" use Wasi;
+use std::access::{Elem, Index, .set};
+use std::array::{Item, Array, .arrayed};
+use std::wasi::WasiStd;
+use std::wasistd::{Branch, WasiFloats32, Double, Single, dbl, sgl};
+use std::wasm as w;
+use w::Wasm;
+use std::wasip1::Wasi;
 import "./common.moss" use print_int;
 
 # How numbers are stored, separately from how they are computed: an array

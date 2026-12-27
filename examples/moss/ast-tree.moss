@@ -1,7 +1,7 @@
-import "wasi.moss" use WasiStd;
-import "wasistd.moss" use Branch;
-import "wasm.moss" use Wasm, Boxed, Ref, Heap, .boxed;
-import "wasip1.moss" use Wasi;
+use std::wasi::WasiStd;
+use std::wasistd::Branch;
+use std::wasm::{Wasm, Boxed, Ref, Heap, .boxed};
+use std::wasip1::Wasi;
 import "./common.moss" use print_line;
 
 # The tree Sampson starts from: each node holds its children through a

@@ -1,9 +1,9 @@
-import "access.moss" use .get, .set, .length;
-import "array.moss" use Item, Array, .arrayed;
-import "wasi.moss" use WasiStd;
-import "wasistd.moss" use Branch;
-import "wasm.moss" use Wasm;
-import "wasip1.moss" use Wasi;
+use std::access::{.get, .set, .length};
+use std::array::{Item, Array, .arrayed};
+use std::wasi::WasiStd;
+use std::wasistd::Branch;
+use std::wasm::Wasm;
+use std::wasip1::Wasi;
 import "./common.moss" use print_line;
 import "./shadow.moss" use Shadow, tolerance;
 

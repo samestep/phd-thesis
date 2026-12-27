@@ -1,7 +1,7 @@
-import "wasi.moss" use WasiStd;
-import "wasistd.moss" use Branch;
-import "wasm.moss" use Wasm;
-import "wasip1.moss" use Wasi;
+use std::wasi::WasiStd;
+use std::wasistd::Branch;
+use std::wasm::Wasm;
+use std::wasip1::Wasi;
 import "./common.moss" use print_int;
 
 tag Add;

@@ -20,13 +20,13 @@
 # so a report says which one. Each kind of report is made at most once
 # per application. Over the base `Float` only: P is double-double.
 
-import "access.moss" use Elem, Index, .get, .set, .length, .push;
-import "char.moss" use Char, .char;
-import "int.moss" use Int, IntOps, zero, one;
-import "bool.moss" use Bool, true, false;
-import "list.moss" use IntList, int_list;
-import "std.moss" use Std, putchar;
-import "float.moss" use Float, Floats;
+use std::access::{Elem, Index, .get, .set, .length, .push};
+use std::char::{Char, .char};
+use std::int::{Int, IntOps, zero, one};
+use std::bool::{Bool, true, false};
+use std::list::{IntList, int_list};
+use std::std::{Std, putchar};
+use std::float::{Float, Floats};
 import "./doubledouble.moss" use Base, lift, BaseOps,
   DD, widen, dd_add, dd_neg, dd_mul, dd_div, dd_sqrt, dd_lt, dd_eq,
   dd_round, dd_trunc;

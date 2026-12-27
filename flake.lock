@@ -185,11 +185,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794704936,
-        "narHash": "sha256-EYEbVTWaKvBTVCAYz3fg0GUFI4MfK4RSkWKBSMxjwg4=",
+        "lastModified": 1798328368,
+        "narHash": "sha256-A6tduk/5lGr+hfxKJReB0/wla5UvhFZiYC8xRXVo3Cg=",
         "owner": "moss-lang",
         "repo": "moss",
-        "rev": "bbfa69f1b3eea2bc767e4c43f5c4cca848e99527",
+        "rev": "6cce0864fb6b9753c2a8062df707614e2f392dd7",
         "type": "github"
       },
       "original": {
