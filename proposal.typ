@@ -12,23 +12,29 @@
 
 == Abstract
 
-...
+This proposal introduces a novel programming language mechanism for "ambient" polymorphism, which reduces the cost of genericity by making generic code look just like normal code, eschewing type-driven resolution of generic parameters. The approach can be thought of as a recasting of ML-style module systems from being "module-first" to being "symbol-first". Some powerful software performance engineering techniques are currently underused due to how unergonomic they are to use in most languages. Ambient polymorphism makes those techniques significantly more ergonomic, enabling their much broader use.
 
 #set heading(numbering: "1.")
 
 = Introduction
 
-PostgreSQL 11.22 (#cite(<postgresql2023>, form: "year")) returns zero for the following query @numacc4:
+The following SQL query @numacc4 asks for the standard deviation of a list that contains the number 10000000.2 followed by many repetitions of the two numbers exactly $frac(1, 10, style: "skewed")$ away from it:
 
 #snippet("postgres/NumAcc4.sql")
 
-Why? Up until version 12, Postgres computed standard deviation by first computing $a = sum x$ and $b = sum x^2$ ...
+The standard deviation of this list is $frac(1, 10, style: "skewed")$. However, PostgreSQL 11.22 (#cite(<postgresql2023>, form: "year")) returns zero.
+
+Why?
+
+Up until version 12, Postgres computed `stddev` by first computing $a = sum x$ and $b = sum x^2$ ...
 
 #snippet("vendor/postgres/src/backend/utils/adt/float.c", from: 2727, to: 2731)
 
 ... and then computing $N b - a^2$:
 
 #snippet("vendor/postgres/src/backend/utils/adt/float.c", from: 2942, to: 2947)
+
+The issue is that these two numbers are really big, and the difference between them is really small. So when you subtract them, you get _catastrophic cancellation_: little rounding errors in $N b$ and $a^2$ drown out the actual difference we're trying to compute.
 
 This bug was eventually discovered by a third-party domain expert @schubert2018bug who was searching for instances of this exact formula. This dependence on deep expertise is unfortunate, because in theory it's very simple to find these sorts of bugs; simply observe what happens when the program is run with higher precision:
 
