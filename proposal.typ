@@ -75,7 +75,16 @@ Even though this program is statically typed and does not explicitly define a ge
 
 = Completed work <completed>
 
-== Theory
+Here's the high-level overview:
+
+- The concept of ambient polymorphism is reified in a full programming language called Moss.
+- The semantics of Moss, including proofs of soundness and safety theorems, are implemented in Rocq. This document presents a simplified version of the same semantics.
+- In @static we define static semantics for Moss, with the outermost judgment $tack.r S : W$ meaning the source program $S$ is well-formed and gives rise to a semantic "world" $W$.
+- If a Moss program is well-formed then it must successfully elaborate into the lower-level representation we define in @elaboration.
+- In @dynamic we define dynamic semantics for the elaborated representation. If a Moss program is well-formed then its elaboration never goes wrong when executed.
+- Moss's verified Rocq reference implementation is too slow to be practical for nontrivial programs; @implementation describes Moss's self-hosting compiler which provides more reasonable performance and is differentially tested against the reference implementation.
+
+== Static semantics <static>
 
 #figure(
   placement: top,
@@ -256,7 +265,11 @@ Even though this program is statically typed and does not explicitly define a ge
 
 @syntax-elaborated gives the syntax of elaborated programs.
 
-== Implementation
+== Elaboration <elaboration>
+
+== Dynamic semantics <dynamic>
+
+== Implementation <implementation>
 
 The full syntax and static and dynamic semantics are formalized in Rocq, with a type safety theorem connecting the two, a reference implementation verified sound against those semantics, and a self-hosting compiler that is tested to agree with the reference implementation.#moss-footnote()
 
