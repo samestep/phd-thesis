@@ -90,15 +90,26 @@ Here's the high-level overview:
   placement: top,
   kind: image,
   text(10pt, bnf(
+    (
+      [Source tree],
+      $cal(S)$,
+      ([$(omega_0, omega_sans("pre"), #seq[$omega ↦ F$])$],),
+    ),
     ([File], $F$, ([#seq[$m$] #seq[$d$]],)),
     (
       [Import],
       $m$,
+      ([`import` $q_0$ `as` $x$],),
+    ),
+    (
+      [Selection],
+      $kappa$,
       (
-        [`import` _quoted_ #opt(grouped: true)[`as` $x$] #opt(grouped: true)[`use *` $|$ `use` #seq[$u$]]],
+        [$p$`::`$x$ #opt(grouped: true)[`as` $x$]],
+        [`.`$p$`::`$x$ #opt(grouped: true)[`as .`$x$]],
+        [$p$`::*`],
       ),
     ),
-    ([Use], $u$, ($x$, [$x$ `as` $x$], [`.`$x$], [`.`$x$ `as .`$x$])),
     ([Path], $p$, ($x$, [$p$`::`$x$])),
     ([Head], $h$, ($p$, [$p$`.`$x$])),
     (
@@ -129,7 +140,11 @@ Here's the high-level overview:
     (
       [Declaration],
       $d$,
-      ([`assume` #seq[$a$]` {`#seq[$d$]`}`], [`context` $x$` = `#seq[$c$]]),
+      (
+        [`use` $kappa$],
+        [`assume` #seq[$a$]` {`#seq[$d$]`}`],
+        [`context` $x$` = `#seq[$c$]],
+      ),
       (
         [`type` $x$],
         [`type` $x$` = `$tau$],
@@ -147,9 +162,9 @@ Here's the high-level overview:
       [Statement],
       $i$,
       ([`let` $j$` = `$e$], [`var` $j$` = `$e$], [$x$` = `$e$], $w$),
-      ([`while` $e$ $b$], [`loop` $b$], $e$),
+      ([`loop` $b$], $e$),
     ),
-    ([Bind statement], $w$, ([`bind` $beta$],)),
+    ([Use or bind], $w$, ([`use` $kappa$], [`bind` $beta$])),
     (
       [Bind item],
       $beta$,
@@ -168,102 +183,10 @@ Here's the high-level overview:
       (`_`, $p$, [$p$`(`$x$`)`], [$p$`{`#seq[$x$` = `#choice($x$, `_`)]`}`]),
     ),
   )),
-  caption: [Core Moss abstract syntax (full syntax can be found in @syntax-full). $x$ ranges over names, including the fresh names introduced by desugaring, and _quoted_ is a quoted path. $X^?$ marks an optional part, and $overline(X)$ is a possibly empty sequence. $r ⟨e⟩$ constructs a tag with payload $e$.],
+  caption: [The abstract syntax of Moss. $x$ ranges over names, including the fresh names introduced by desugaring, and $q_0$ is a quoted path starting with `./` or `../`. $X^?$ marks an optional part, and $overline(X)$ is a possibly empty sequence. $r ⟨e⟩$ constructs a tag with payload $e$.],
 ) <syntax>
 
-@syntax gives the abstract syntax.
-
-#figure(
-  placement: top,
-  kind: image,
-  text(10pt, bnf(
-    ([Code tables], $P$, ([$(#seq[$G ↦ E$], #seq[$U ↦ C$])$],)),
-    (
-      [Functor code],
-      $C$,
-      (
-        [$(#seq[$t$], #seq[$t'$], theta, #seq[$k$], #seq[$B$], #seq[$k'$])$],
-      ),
-    ),
-    (
-      [Type],
-      $T$,
-      (
-        $t$,
-        $hat(t)$,
-        `()`,
-        [$N[theta]$],
-        [`{`#seq[$ell$: $T$]`}`],
-        [$⋃ #seq[$T$]$],
-      ),
-    ),
-    ([Type substitution], $theta$, ([#seq[$t ↦ T$]],)),
-    (
-      [Provision key],
-      $k$,
-      (
-        [`type` $t$],
-        [`val` $V$],
-        [`fn` $G$],
-        [$T$`.`$M[theta]$],
-        [`functor` $U$],
-      ),
-    ),
-    ([Satisfaction map], $sigma$, ([#seq[$k ↦ k'$]],)),
-    ([Type capture], $chi$, ($(theta_g, theta_a)$,)),
-    ([Primitive operation], $O$, ([$A(#seq[$I$])$],)),
-    (
-      [Pattern],
-      $Q$,
-      (`_`, $z$, [$N ⟨#opt[$z$], #seq[$ell ↦ z$]⟩$]),
-    ),
-    (
-      [Expression],
-      $E$,
-      (
-        $z$,
-        `()`,
-        $V$,
-        $N[theta] ⟨E⟩$,
-        [`{`#seq[$ell$ `=` $E$]`}`],
-        [$E$`.`$ell$],
-      ),
-      (
-        [$G[theta, sigma](#seq[$E$])$],
-        [$G(#seq[$E$])$],
-        [$E$`.`$M[k](#seq[$E$])$],
-      ),
-      (
-        [`let` $z$ `=` $E$ `in` $E$],
-        [`bind` $B$ `in` $E$],
-        [$E$`;` $E$],
-        [$z$ `=` $E$],
-      ),
-      ([`while` $E$ `do` $E$], [`loop` $E$], [`return` $E$], `break`),
-      ([`match` $E$` {`#seq[$Q$` => `$E$]`}`],),
-    ),
-    (
-      [Binding],
-      $B$,
-      ([`type` $t$ `=` $T$], [`val` $V$ `=` $E$]),
-      (
-        [`fn` $G$ `=` $G'[chi, sigma]$],
-        [$T$`.`$M[theta]$ `=` $G'[chi, sigma]$],
-      ),
-      (
-        [`functor` $U$ `=` $U'[chi, sigma_1, sigma_2]$],
-        [`copy` $U$ `=` $U'[sigma, #seq[$I$]]$],
-      ),
-      (
-        [`apply` $U[theta, #seq[$t ↦ t'$], sigma, #seq[$k$]]$],
-        [`primitive` $k$ `=` $O$],
-      ),
-    ),
-  )),
-  caption: [Elaborated representation. $t$, $N$, $V$, $G$, $M$, and $U$ are type, tag, value, function, method, and functor symbols. $z$ is a local, $ell$ a field label, $A$ a platform operation name, and $I$ a natural number. $hat(t)$ is a rigid type generation and the empty union is uninhabited.],
-) <syntax-elaborated>
-
-@syntax-elaborated gives the syntax of elaborated programs.
+@syntax gives the abstract syntax for Moss. The top-level node is a _source tree_ $S$ which maps file paths $omega$ to source files $F$. We distinguish two special file paths: $omega_"pre"$ is the _prelude_, which exports all the symbols available by default to every file outside of the standard library; and $omega_0$ is the _entry point_, which contains the `main` function.
 
 == Elaboration <elaboration>
 
@@ -278,147 +201,3 @@ The full syntax and static and dynamic semantics are formalized in Rocq, with a 
 = Related work <related>
 
 #bibliography("refs.yml", style: "chicago-author-date")
-
-#counter(heading).update(0)
-#set heading(numbering: "A.", supplement: [Appendix])
-
-= Full syntax
-
-#figure(
-  kind: image,
-  text(10pt, bnf(
-    ([File], $F$, ([#seq[$m$] #seq[$d$]],)),
-    (
-      [Import],
-      $m$,
-      (
-        [`import` _quoted_ #opt(grouped: true)[`as` $x$] #opt(grouped: true)[`use *` $|$ `use` #seq[$u$]]],
-      ),
-    ),
-    ([Use], $u$, ($x$, [$x$ `as` $x$], [`.`$x$], [`.`$x$ `as .`$x$])),
-    ([Path], $p$, ($x$, [$p$`::`$x$])),
-    ([Head], $h$, ($p$, [$p$`.`$x$])),
-    (
-      [Specification],
-      $s$,
-      ([$p$#opt[`[`#seq[$p$` = `$r$]`]`]], $q$),
-    ),
-    (
-      [Method specification],
-      $q$,
-      ([$p$`.`$x$#opt[`[`#seq[$p$` = `$r$]`]`]],),
-    ),
-    ([Type reference], $r$, ([$p$#opt[`[`#seq[$p$` = `$r$]`]`]],)),
-    ([Assume item], $a$, ($h$, [$r$` = `$r$])),
-    ([Context item], $c$, ($s$, [$r$` = `$r$])),
-    (
-      [Type],
-      $tau$,
-      (
-        $r$,
-        `This`,
-        `()`,
-        `|`,
-        [`{`#seq[$x$`: `$tau$]`}`],
-        [$tau_1$ `|` $dots$ `|` $tau_n$ $(n >= 2)$],
-      ),
-      ([`(`#seq[$tau$]`)`],),
-    ),
-    (
-      [Declaration],
-      $d$,
-      ([`assume` #seq[$a$]` {`#seq[$d$]`}`], [`context` $x$` = `#seq[$c$]]),
-      (
-        [`type` $x$],
-        [`type` $x$` = `$tau$],
-        [`val` $x$`: `$tau$ #opt(grouped: true)[`= `$e$]],
-      ),
-      ([`tag` $x$], [`tag` $x$#opt[`[`#seq[$x$]`]`]`(`#seq[$tau$]`)`]),
-      ([`tag` $x$#opt[`[`#seq[$x$]`]`]`{`#seq[$x$`: `$tau$]`}`],),
-      ([`fn` $f$`(`#seq[$j$]`)`#opt(grouped: true)[`: `$tau$] #opt[$b$]],),
-      ([`functor` $x$#opt[`[`#seq[$x$]`]`]`: `#seq[$s$]` -> `#seq[$s$]],),
-      ([`functor` $x$`: `#seq[$s$]` -> `#seq[$s$]` {`#seq[$w$]`}`],),
-    ),
-    ([Function name], $f$, ($x$, [$x$`.`$x$], [`.`$x$])),
-    (
-      [Binding form],
-      $j$,
-      (
-        [$x$#opt(grouped: true)[`: `$tau$]],
-        [`(`#seq[$j$]`)`#opt(grouped: true)[`: `$tau$]],
-        [`{`#seq[$x$` = `$j$]`}`#opt(grouped: true)[`: `$tau$]],
-      ),
-      (
-        [$p$`(`#seq[$j$]`)`#opt(grouped: true)[`: `$tau$]],
-        [$p$`{`#seq[$x$` = `$j$]`}`#opt(grouped: true)[`: `$tau$]],
-      ),
-    ),
-    ([Block], $b$, ([`{`#seq[$i$] #opt[$e$]`}`],)),
-    (
-      [Statement],
-      $i$,
-      ([`let` $j$` = `$e$], [`var` $j$` = `$e$], [$x$ $alpha$ $e$], $w$),
-      ([`while` $e$ $b$], [`loop` $b$], [`for` $x$ `in` $e$ $b$], $e$),
-    ),
-    (
-      [Assignment],
-      $alpha$,
-      (`=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&=`, `|=`, `^=`, `<<=`, `>>=`),
-    ),
-    ([Bind statement], $w$, ([`bind` #seq[$beta$]],)),
-    (
-      [Bind item],
-      $beta$,
-      ($p$, [$p$` = `$r$], [$p$` = `$e$], [$p$` = `$p'$], [$q$` = `$h$]),
-      (
-        [#choice($p$, $q$)` = (`#seq[$j$]`)`#opt(grouped: true)[`: `$tau$]` => `$e$],
-      ),
-    ),
-    (
-      [Expression],
-      $e$,
-      ($p$, `()`, `this`, $b$, [_int_], [_dec_], [_str_], [`(`#seq[$e$]`)`]),
-      (
-        [#opt[$r$]`{`#seq[$x$` = `$e$]`}`],
-        [$e$`.`$x$],
-        [$e$`.`$p$`(`#seq[$e$]`)`],
-      ),
-      ([$p$#opt[`[`#seq[$beta$]`]`]`(`#seq[$e$]`)`],),
-      (
-        [`if` $e$ $b$ #opt(grouped: true)[`else` $e$]],
-        [`match` $e$` {`#seq[$pi$` => `$e$]`}`],
-      ),
-      ([`return` #opt[$e$]], `break`, [$o_1 e$], [$e o_2 e$]),
-    ),
-    ([Unary operator], $o_1$, (`-`, `!`)),
-    (
-      [Binary operator],
-      $o_2$,
-      (
-        `*`,
-        `/`,
-        `%`,
-        `+`,
-        `-`,
-        `<<`,
-        `>>`,
-        `<`,
-        `<=`,
-        `>`,
-        `>=`,
-        `==`,
-        `!=`,
-        `&`,
-        `^`,
-        `|`,
-      ),
-    ),
-    (
-      [Pattern],
-      $pi$,
-      (`_`, $p$, [$p$`(`#seq[$y$]`)`], [$p$`{`#seq[$x$` = `$y$]`}`]),
-    ),
-    ([Payload pattern], $y$, ($x$, `_`)),
-  )),
-  caption: [Full syntax, expanded from @syntax. $x$ ranges over names, $X^?$ marks an optional part, and $overline(X)$ is a possibly empty sequence. Parenthesized sequences of types and expressions denote nonempty tuples.],
-) <syntax-full>
